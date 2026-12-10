@@ -1,9 +1,37 @@
+import Header from "@/app/layout/components/Header";
+import Features from "./section/Feature/Features";
+import HeroSection from "./section/HeroSection/HeroSection";
+import AboutSection from "./section/About/About";
+import Footer from "@/app/layout/components/Footer";
+import ProjectsSection from "./section/OurOffering/Projects";
+import CtaSection from "./section/CTA/CTA";
+import ChairmanSection from "./section/Chairman/ChairmanMessage";
+import VisionMissionSection from "./section/VisionMissionSection/VisionMissionSection";
+import StatsSection from "./section/StatsSection/StatsSection";
+import ProcessSection from "./section/ProcessSection/ProcessSection";
 
 
 
-export default function Home()
-{
+export default function Home() {
   return (
-  <div>index</div>
+    <>
+      <div className="relative isolate bg-brand-forest-dark">
+        <Header />
+        <main>
+          <HeroSection />
+          <Features />
+          <AboutSection />
+          <ProjectsSection/>
+          <VisionMissionSection/>
+          <ProcessSection/>
+          <StatsSection/>
+          <ChairmanSection/>
+          <CtaSection/>
+        </main>
+        <Footer/>
+      </div>
+
+    </>
+
   )
 }
