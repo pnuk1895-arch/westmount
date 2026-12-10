@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import HoverLift from "@/components/ui/HoverLift";
 import IconBadge from "@/components/ui/IconBadge";
-import type { ProjectItem } from "@/data/home";
+import type { ProjectItem } from "../pages/homepage/section/OurOffering/Data";
 
 type ProjectCardProps = Pick<ProjectItem, "title" | "description" | "href" | "image" | "icon">;
 

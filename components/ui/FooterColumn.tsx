@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import type { FooterLink } from "@/data/home";
+import type { FooterLink } from "@/app/layout/Data/FooterData";
 
 interface FooterColumnProps {
     title: string;

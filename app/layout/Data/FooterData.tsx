@@ -12,8 +12,6 @@ export interface ContactItem {
 }
 
 
-
-
 export const footerContent = {
     logo: "/images/logo/logo_symbol.png",
     about:
