@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Quote } from "lucide-react";
-import Eyebrow from "@/components/ui/Eyebrow";
+import Eyebrow from "@/components/ui/Heading/Eyebrow";
 import Section from "@/components/ui/Section";
 import { chairmanContent } from "./Data";
 

@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import { ChevronLeft, ChevronRight, Compass } from "lucide-react";
 import Image from "next/image";
-import ActionButton from "@/components/ui/ActionButton";
+import ActionButton from "@/components/ui/Button/ActionButton";
 import { cn } from "@/lib/utils";
+import { EASE_OUT } from "@/lib/animation";
 import { heroSlides, type HeroSlide } from "./data/data";
 
 interface HeroSectionProps {
@@ -21,6 +22,17 @@ export default function HeroSection({ slides = heroSlides, className }: HeroSect
     const slide = data[current];
     const changeSlide = (direction: number) => {
         setActive((index) => (index % data.length + direction + data.length) % data.length);
+    };
+
+    // Text enters one line after another
+    const textContainer: Variants = {
+        hidden: {},
+        visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.08 } },
+        exit: { opacity: 0, transition: { duration: reduceMotion ? 0 : 0.2 } },
+    };
+    const textItem: Variants = {
+        hidden: { opacity: 0, y: reduceMotion ? 0 : 14 },
+        visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.45, ease: EASE_OUT } },
     };
 
     return (
@@ -60,38 +72,38 @@ export default function HeroSection({ slides = heroSlides, className }: HeroSect
                     className="flex flex-1 items-center py-2 lg:py-4">
                     <AnimatePresence initial={false} mode="wait">
                         <motion.div key={slide.id}
-                            initial={{ opacity: 0, y: reduceMotion ? 0 : 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
-                            transition={{ duration: reduceMotion ? 0 : 0.32, ease: "easeOut" }}
+                            variants={textContainer}
+                            initial="hidden"
+                            animate="visible"
+                            exit="exit"
                             className="w-full max-w-3xl">
-                            <div className="inline-flex max-w-full items-center gap-2.5 rounded-sm border border-brand-gold/70 bg-brand-forest-dark/25 px-3 py-2.5 text-brand-gold sm:px-4">
+                            <motion.div variants={textItem} className="inline-flex max-w-full items-center gap-2.5 rounded-sm border border-brand-gold/70 bg-brand-forest-dark/25 px-3 py-2.5 text-brand-gold sm:px-4">
                                 <Compass aria-hidden="true" className="size-4 shrink-0 sm:size-5" strokeWidth={1.5} />
-                                <span className="eyebrow leading-snug">{slide.eyebrow}</span>
-                            </div>
+                                <span className="eyebrow whitespace-nowrap leading-snug">{slide.eyebrow}</span>
+                            </motion.div>
 
-                            <h1 className={cn(
-                                "hero-heading font-serif font-semibold text-brand-ivory",
+                            <motion.h1 variants={textItem} className={cn(
+                                "hero-heading font-bold text-brand-ivory",
                                 "mt-4 text-4xl sm:text-5xl md:text-6xl xl:text-7xl",
-                                "leading-tight lg:mt-5"
+                                "leading-none lg:mt-5"
                             )}>
                                 <span className="block">{slide.heading[0]}</span>
                                 <span className="block">{slide.heading[1]}</span>
                                 <span className="block italic text-brand-gold">{slide.heading[2]}</span>
-                            </h1>
+                            </motion.h1>
 
-                            <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-brand-white/95 sm:text-base lg:mt-4 lg:text-lg">
+                            <motion.p variants={textItem} className="mt-3 max-w-xl border-l-2 border-brand-orange pl-4 font-body text-sm font-medium leading-normal text-brand-white/95 sm:text-base lg:mt-4 lg:text-lg">
                                 {slide.description}
-                            </p>
+                            </motion.p>
 
-                            <div className="mt-5 flex flex-wrap items-center gap-3 lg:mt-6">
-                                <ActionButton href="#projects" className="w-full sm:w-auto">
+                            <motion.div variants={textItem} className="mt-5 flex flex-wrap items-center gap-3 lg:mt-6">
+                                <ActionButton href="#projects" className="w-auto">
                                     Explore Our Projects
                                 </ActionButton>
-                                <ActionButton href="#about" variant="outline" className="w-full sm:w-auto">
+                                <ActionButton href="#about" variant="outline" className="w-auto">
                                     Our Approach
                                 </ActionButton>
-                            </div>
+                            </motion.div>
                         </motion.div>
                     </AnimatePresence>
                 </motion.div>
@@ -110,8 +122,8 @@ export default function HeroSection({ slides = heroSlides, className }: HeroSect
                                     )}>
                                     {String(index + 1).padStart(2, "0")}
                                     <span aria-hidden="true" className={cn(
-                                        "h-0.5 rounded-full transition-all duration-300 motion-reduce:transition-none",
-                                        index === current ? "w-7 bg-brand-gold sm:w-10" : "w-3 bg-brand-white/25 sm:w-5"
+                                        "h-0.5 transition-all duration-300 motion-reduce:transition-none",
+                                        index === current ? "w-8 bg-brand-orange sm:w-12" : "w-3 bg-brand-white/25 sm:w-5"
                                     )} />
                                 </button>
                             ))}
@@ -124,7 +136,7 @@ export default function HeroSection({ slides = heroSlides, className }: HeroSect
                                 <motion.button key={label} type="button" aria-label={label}
                                     onClick={() => changeSlide(direction)}
                                     whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-                                    className="flex size-11 items-center justify-center rounded-sm border border-brand-white/40 bg-brand-forest-dark/60 text-brand-white transition-colors duration-300 hover:border-brand-gold hover:bg-brand-forest-light sm:size-12">
+                                    className="flex size-11 items-center justify-center rounded-sm border border-brand-white/40 bg-brand-forest-dark/60 text-brand-white transition-colors duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-brand-charcoal sm:size-12">
                                     <Icon aria-hidden="true" className="size-5" strokeWidth={1.6} />
                                 </motion.button>
                             ))}

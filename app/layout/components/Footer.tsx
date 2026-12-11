@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import ActionButton from "@/components/ui/ActionButton";
+import ActionButton from "@/components/ui/Button/ActionButton";
 import FooterColumn from "@/components/ui/FooterColumn";
 import IconBadge from "@/components/ui/IconBadge";
 import { footerContent } from "../Data/FooterData";

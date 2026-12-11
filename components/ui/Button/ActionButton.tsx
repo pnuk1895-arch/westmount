@@ -19,7 +19,7 @@ export default function ActionButton({
             href={href}
             onClick={onClick}
             className={cn(
-                "group/button min-h-11 shrink-0 whitespace-nowrap",
+                "group/button min-h-auto shrink-0 whitespace-nowrap",
                 "font-body text-xs font-bold uppercase tracking-wide sm:text-sm",
                 "focus-visible:outline-brand-gold",
                 variant === "accent"

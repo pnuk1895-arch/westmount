@@ -12,22 +12,18 @@ import {
 import {
     Menu,
     X,
-    Home,
-    Building2,
-    Layers3,
-    MapPin,
-    ChartNoAxesCombined,
     Phone,
     Mail,
+    MapPin,
     ArrowUpRight,
-    Compass,
     type LucideIcon,
 } from "lucide-react";
 
 import Image from "next/image";
 import Link from "next/link";
 
-import ActionButton from "@/components/ui/ActionButton";
+import ActionButton from "@/components/ui/Button/ActionButton";
+import { EASE_OUT } from "@/lib/animation";
 import { cn } from "@/lib/utils";
 
 import { defaultLinks, type NavItem } from "../Data/HeaderData";
@@ -45,18 +41,6 @@ interface ContactRowData {
     value: string;
     href?: string;
 }
-
-// Navigation icons
-
-const navigationIcons: Record<string, LucideIcon> = {
-    home: Home,
-    about: Building2,
-    "about us": Building2,
-    projects: Layers3,
-    "land development": MapPin,
-    investors: ChartNoAxesCombined,
-    contact: Phone,
-};
 
 // Contact details shown inside the drawer
 
@@ -87,32 +71,23 @@ const contactRows: readonly ContactRowData[] = [
 
 const subscribeToNothing = () => () => { };
 
-// Small gold section label with a fading line
+// Small gold section label
 
 function DrawerLabel({ children }: { children: string }) {
     return (
         <p
             className={cn(
-                "eyebrow flex items-center gap-3",
-                "mb-2 px-2 text-brand-gold"
+                "flex items-center gap-3",
+                "font-body text-xs font-semibold uppercase tracking-widest",
+                "text-brand-gold"
             )}
         >
             {children}
-
-            <span
-                aria-hidden="true"
-                className={cn(
-                    "h-px flex-1",
-                    "bg-linear-to-r",
-                    "from-brand-gold/50",
-                    "to-transparent"
-                )}
-            />
         </p>
     );
 }
 
-// One contact line (icon tile + label + value)
+// One contact line (icon + label + value)
 
 function ContactRow({
     icon: Icon,
@@ -124,36 +99,23 @@ function ContactRow({
 
     const content = (
         <>
-            <span
-                className={cn(
-                    "flex size-10 shrink-0 items-center justify-center",
-                    "rounded-md border border-brand-gold/25",
-                    "bg-brand-forest-dark/50",
-
-                    "transition-colors duration-300",
-                    "group-hover/contact:border-brand-gold",
-                    "group-hover/contact:bg-brand-forest-light"
-                )}
-            >
-                <Icon
-                    aria-hidden="true"
-                    strokeWidth={1.5}
-                    className="size-5 text-brand-gold"
-                />
-            </span>
+            <Icon
+                aria-hidden="true"
+                strokeWidth={1.5}
+                className="mt-0.5 size-5 shrink-0 text-brand-orange"
+            />
 
             <span className="min-w-0 flex-1">
 
-                <span className="block font-body text-xs text-brand-white/60">
+                <span className="block font-body text-xs text-brand-white/50">
                     {label}
                 </span>
 
                 <span
                     className={cn(
                         "block wrap-break-word font-body text-sm font-semibold",
-                        "text-brand-white",
-                        "transition-colors duration-300",
-                        "group-hover/contact:text-brand-gold"
+                        "text-brand-white transition-colors duration-300",
+                        href && "group-hover/contact:text-brand-gold"
                     )}
                 >
                     {value}
@@ -163,18 +125,17 @@ function ContactRow({
         </>
     );
 
-    const rowClasses = cn(
-        "group/contact flex items-center gap-3",
-        "rounded-md px-2 py-2"
-    );
-
     if (!href) {
-        return <li className={rowClasses}>{content}</li>;
+        return <li className="flex items-start gap-3">{content}</li>;
     }
 
     return (
         <li>
-            <a href={href} onClick={onNavigate} className={rowClasses}>
+            <a
+                href={href}
+                onClick={onNavigate}
+                className="group/contact flex items-start gap-3"
+            >
                 {content}
             </a>
         </li>
@@ -281,12 +242,7 @@ export default function MenuBar({
                             duration: reduceMotion ? 0 : 0.3,
                         }}
 
-                        className={cn(
-                            "absolute inset-0 size-full",
-                            "cursor-default",
-                            "bg-brand-charcoal/60",
-                            "backdrop-blur-sm"
-                        )}
+                        className="absolute inset-0 size-full cursor-default bg-brand-charcoal/70 backdrop-blur-sm"
                     />
 
                     {/* Side Drawer */}
@@ -305,7 +261,7 @@ export default function MenuBar({
 
                             transition: {
                                 duration: reduceMotion ? 0 : 0.45,
-                                ease: [0.22, 1, 0.36, 1],
+                                ease: EASE_OUT,
                             },
                         }}
 
@@ -322,61 +278,28 @@ export default function MenuBar({
                         className={cn(
                             "absolute inset-y-0 right-0",
                             "flex h-dvh w-full max-w-sm flex-col",
-
                             "isolate overflow-hidden",
                             "border-l border-brand-gold/30",
-
-                            "bg-linear-to-br",
-                            "from-brand-forest",
-                            "to-brand-forest-dark",
-
+                            "bg-brand-forest-dark",
                             "shadow-premium"
                         )}
                     >
 
-                        {/* Decorative Glows */}
+                        {/* Orange top edge and soft glow */}
 
                         <span
                             aria-hidden="true"
-                            className={cn(
-                                "pointer-events-none absolute -z-10",
-                                "-right-24 -top-24 size-72",
-                                "rounded-full bg-brand-orange/10 blur-3xl"
-                            )}
+                            className="absolute inset-x-0 top-0 h-1 bg-brand-orange"
                         />
 
                         <span
                             aria-hidden="true"
-                            className={cn(
-                                "pointer-events-none absolute -z-10",
-                                "-bottom-24 -left-24 size-72",
-                                "rounded-full bg-brand-gold/10 blur-3xl"
-                            )}
+                            className="pointer-events-none absolute -right-24 top-24 -z-10 size-72 rounded-full bg-brand-forest-light/50 blur-3xl"
                         />
 
-                        {/* Premium Left Accent */}
+                        {/* Top bar: logo + close */}
 
-                        <span
-                            aria-hidden="true"
-                            className={cn(
-                                "absolute inset-y-0 left-0",
-                                "w-px",
-
-                                "bg-linear-to-b",
-                                "from-transparent",
-                                "via-brand-gold",
-                                "to-transparent"
-                            )}
-                        />
-
-                        {/* Drawer Top Bar: Logo + Close */}
-
-                        <div
-                            className={cn(
-                                "flex shrink-0 items-center justify-between",
-                                "gap-3 px-5 py-4"
-                            )}
-                        >
+                        <div className="flex shrink-0 items-center justify-between gap-3 px-6 pb-5 pt-7">
 
                             <Link
                                 href="#site-header"
@@ -395,22 +318,11 @@ export default function MenuBar({
 
                                 <span className="flex flex-col">
 
-                                    <span
-                                        className={cn(
-                                            "font-serif text-xl font-bold leading-none",
-                                            "text-brand-white"
-                                        )}
-                                    >
+                                    <span className="font-heading text-lg font-bold leading-none tracking-wide text-brand-white">
                                         WESTMOUNT
                                     </span>
 
-                                    <span
-                                        className={cn(
-                                            "mt-1 font-body text-xs",
-                                            "font-semibold tracking-wider",
-                                            "text-brand-gold"
-                                        )}
-                                    >
+                                    <span className="mt-1.5 font-body text-xs font-semibold tracking-widest text-brand-gold">
                                         LAND DEVELOPERS
                                     </span>
 
@@ -435,229 +347,117 @@ export default function MenuBar({
                                 }
 
                                 className={cn(
-                                    "flex size-11 shrink-0",
-                                    "items-center justify-center",
-
-                                    "rounded-md border",
-                                    "border-brand-gold/40",
-                                    "bg-brand-forest-dark/40",
+                                    "flex size-11 shrink-0 items-center justify-center",
+                                    "rounded-sm ",
                                     "text-brand-white",
-
                                     "transition-colors duration-300",
-                                    "hover:border-brand-gold",
-                                    "hover:bg-brand-forest-light",
-                                    "hover:text-brand-gold"
+                                    "hover:border-brand-orange hover:bg-brand-orange hover:text-brand-charcoal"
                                 )}
                             >
-                                <X
-                                    aria-hidden="true"
-                                    className="size-5"
-                                />
+                                <X aria-hidden="true" className="size-5" />
                             </motion.button>
 
                         </div>
 
-                        {/* Gold Divider */}
+                        {/* Gold hairline */}
 
                         <span
                             aria-hidden="true"
-                            className={cn(
-                                "block h-px shrink-0",
-                                "bg-linear-to-r",
-                                "from-transparent",
-                                "via-brand-gold/60",
-                                "to-transparent"
-                            )}
+                            className="block h-px shrink-0 bg-linear-to-r from-transparent via-brand-gold/60 to-transparent"
                         />
 
-                        {/* Scrollable Menu Content */}
+                        {/* Scrollable content */}
 
-                        <div
-                            className={cn(
-                                "relative flex-1 overflow-y-auto",
-                                "overscroll-contain",
-                                "p-4 sm:p-5"
-                            )}
-                        >
+                        <div className="relative flex-1 overflow-y-auto overscroll-contain px-6 py-6">
 
-                            {/* Navigation Links */}
+                            {/* Navigation */}
 
                             <nav aria-label="Mobile navigation links">
 
-                                <DrawerLabel>Explore</DrawerLabel>
+                                <ul className=" divide-y divide-brand-white/10 border-b border-brand-white/10">
 
-                                <ul className="divide-y divide-brand-white/10">
+                                    {links.map((link, index) => (
+                                        <motion.li
+                                            key={`${link.label}-${index}`}
 
-                                    {links.map((link, index) => {
+                                            initial={{
+                                                opacity: 0,
+                                                x: reduceMotion ? 0 : 20,
+                                            }}
 
-                                        const Icon =
-                                            navigationIcons[
-                                                link.label.toLowerCase()
-                                            ] ?? Compass;
+                                            animate={{
+                                                opacity: 1,
+                                                x: 0,
+                                            }}
 
-                                        return (
-                                            <motion.li
-                                                key={`${link.label}-${index}`}
+                                            transition={{
+                                                duration: reduceMotion ? 0 : 0.4,
+                                                delay: reduceMotion ? 0 : 0.15 + index * 0.05,
+                                                ease: EASE_OUT,
+                                            }}
+                                        >
 
-                                                initial={{
-                                                    opacity: 0,
-                                                    x: reduceMotion ? 0 : 15,
-                                                }}
-
-                                                animate={{
-                                                    opacity: 1,
-                                                    x: 0,
-                                                }}
-
-                                                transition={{
-                                                    duration: reduceMotion
-                                                        ? 0
-                                                        : 0.4,
-
-                                                    delay: reduceMotion
-                                                        ? 0
-                                                        : 0.15 + index * 0.05,
-
-                                                    ease: [0.22, 1, 0.36, 1],
-                                                }}
+                                            <Link
+                                                href={link.href}
+                                                onClick={closeMenu}
+                                                className="group/mobile relative flex items-center gap-4 py-3.5 pl-4"
                                             >
 
-                                                <Link
-                                                    href={link.href}
+                                                {/* Orange side bar */}
 
-                                                    onClick={closeMenu}
-
+                                                <span
+                                                    aria-hidden="true"
                                                     className={cn(
-                                                        "group/mobile relative isolate",
-                                                        "flex items-center gap-3",
-                                                        "overflow-hidden rounded-md",
-                                                        "px-2 py-3",
+                                                        "absolute inset-y-3 left-0 w-0.5 bg-brand-orange",
+                                                        "origin-center scale-y-0",
+                                                        "transition-transform duration-300",
+                                                        "group-hover/mobile:scale-y-100",
+                                                        "group-focus-visible/mobile:scale-y-100",
+                                                        "motion-reduce:transition-none"
+                                                    )}
+                                                />
 
-                                                        "transition-colors duration-300",
-                                                        "hover:text-brand-gold",
-                                                        "focus-visible:text-brand-gold"
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="font-body text-xs font-bold tabular-nums tracking-widest text-brand-gold/70 transition-colors duration-300 group-hover/mobile:text-brand-orange"
+                                                >
+                                                    {String(index + 1).padStart(2, "0")}
+                                                </span>
+
+                                                <span
+                                                    className={cn(
+                                                        "min-w-0 flex-1 font-heading text-sm font-normal ",
+                                                        "text-brand-white",
+                                                        "transition-all duration-300",
+                                                        "group-hover/mobile:text-brand-gold",
+                                                        "group-focus-visible/mobile:text-brand-gold",
+                                                        "motion-safe:group-hover/mobile:translate-x-1"
                                                     )}
                                                 >
+                                                    {link.label}
+                                                </span>
 
-                                                    {/* Hover Background */}
+                                                <ArrowUpRight
+                                                    aria-hidden="true"
+                                                    className={cn(
+                                                        "size-5 shrink-0 text-brand-white/30",
+                                                        "transition-all duration-300",
+                                                        "group-hover/mobile:text-brand-orange",
+                                                        "motion-safe:group-hover/mobile:-translate-y-0.5",
+                                                        "motion-safe:group-hover/mobile:translate-x-0.5"
+                                                    )}
+                                                />
 
-                                                    <span
-                                                        aria-hidden="true"
-                                                        className={cn(
-                                                            "pointer-events-none",
-                                                            "absolute inset-0 -z-10",
+                                            </Link>
 
-                                                            "bg-linear-to-r",
-                                                            "from-brand-forest-light/80",
-                                                            "to-transparent",
-
-                                                            "opacity-0",
-                                                            "transition-opacity duration-300",
-                                                            "group-hover/mobile:opacity-100",
-                                                            "group-focus-visible/mobile:opacity-100"
-                                                        )}
-                                                    />
-
-                                                    {/* Left Accent Line */}
-
-                                                    <span
-                                                        aria-hidden="true"
-                                                        className={cn(
-                                                            "absolute inset-y-2 left-0",
-                                                            "w-0.5 rounded-full",
-                                                            "bg-brand-orange",
-
-                                                            "origin-bottom scale-y-0",
-                                                            "transition-transform duration-300",
-                                                            "group-hover/mobile:scale-y-100",
-                                                            "group-focus-visible/mobile:scale-y-100",
-                                                            "motion-reduce:transition-none"
-                                                        )}
-                                                    />
-
-                                                    {/* Icon */}
-
-                                                    <span
-                                                        className={cn(
-                                                            "flex size-10 shrink-0",
-                                                            "items-center justify-center",
-
-                                                            "rounded-md border",
-                                                            "border-brand-gold/25",
-                                                            "bg-brand-forest-dark/50",
-
-                                                            "transition-all duration-300",
-                                                            "group-hover/mobile:border-brand-gold",
-                                                            "group-hover/mobile:bg-brand-forest-light"
-                                                        )}
-                                                    >
-
-                                                        <Icon
-                                                            aria-hidden="true"
-                                                            strokeWidth={1.5}
-                                                            className={cn(
-                                                                "size-5 text-brand-gold",
-                                                                "transition-transform duration-300",
-                                                                "motion-safe:group-hover/mobile:scale-110"
-                                                            )}
-                                                        />
-
-                                                    </span>
-
-                                                    {/* Navigation Label */}
-
-                                                    <span
-                                                        className={cn(
-                                                            "min-w-0 flex-1",
-                                                            "font-body text-sm font-semibold",
-                                                            "text-brand-white",
-                                                            "transition-colors duration-300",
-                                                            "group-hover/mobile:text-brand-gold"
-                                                        )}
-                                                    >
-                                                        {link.label}
-                                                    </span>
-
-                                                    {/* Index Number */}
-
-                                                    <span
-                                                        aria-hidden="true"
-                                                        className={cn(
-                                                            "font-body text-xs tabular-nums",
-                                                            "text-brand-white/30",
-                                                            "transition-colors duration-300",
-                                                            "group-hover/mobile:text-brand-gold/70"
-                                                        )}
-                                                    >
-                                                        {String(index + 1).padStart(2, "0")}
-                                                    </span>
-
-                                                    {/* Directional Arrow */}
-
-                                                    <ArrowUpRight
-                                                        aria-hidden="true"
-                                                        className={cn(
-                                                            "size-4 shrink-0",
-                                                            "text-brand-gold/60",
-
-                                                            "transition-all duration-300",
-                                                            "group-hover/mobile:text-brand-gold",
-                                                            "motion-safe:group-hover/mobile:translate-x-0.5",
-                                                            "motion-safe:group-hover/mobile:-translate-y-0.5"
-                                                        )}
-                                                    />
-
-                                                </Link>
-
-                                            </motion.li>
-                                        );
-                                    })}
+                                        </motion.li>
+                                    ))}
 
                                 </ul>
 
                             </nav>
 
-                            {/* Contact Details */}
+                            {/* Contact details */}
 
                             <motion.div
                                 initial={{
@@ -672,31 +472,64 @@ export default function MenuBar({
 
                                 transition={{
                                     duration: reduceMotion ? 0 : 0.4,
-
-                                    delay: reduceMotion
-                                        ? 0
-                                        : 0.2 + links.length * 0.05,
+                                    delay: reduceMotion ? 0 : 0.2 + links.length * 0.05,
                                 }}
 
-                                className={cn(
-                                    "mt-6 rounded-glass",
-                                    "border border-brand-gold/20",
-                                    "bg-brand-forest-dark/40",
-                                    "p-3"
-                                )}
+                                className="mt-8"
                             >
 
                                 <DrawerLabel>Get in touch</DrawerLabel>
 
-                                <ul className="flex flex-col">
+                                <ul className="mt-4 flex flex-col gap-4 sm:px-4">
 
-                                    {contactRows.map((row) => (
-                                        <ContactRow
-                                            key={row.label}
-                                            {...row}
-                                            onNavigate={closeMenu}
-                                        />
-                                    ))}
+                                    {contactRows.map(({ icon: Icon, label, value, href }) => {
+
+                                        const content = (
+                                            <>
+                                                <Icon
+                                                    aria-hidden="true"
+                                                    strokeWidth={1.5}
+                                                    className="mt-0.5 size-5 shrink-0 text-brand-orange"
+                                                />
+
+                                                <span className="min-w-0 flex-1">
+
+                                                    <span className="block font-body text-sm text-brand-white/50">
+                                                        {label}
+                                                    </span>
+
+                                                    <span
+                                                        className={cn(
+                                                            "block wrap-break-word font-body text-sm font-light",
+                                                            "text-brand-white transition-colors duration-300",
+                                                            href && "group-hover/contact:text-brand-gold"
+                                                        )}
+                                                    >
+                                                        {value}
+                                                    </span>
+
+                                                </span>
+                                            </>
+                                        );
+
+                                        return (
+                                            <li key={label}>
+                                                {href ? (
+                                                    <a
+                                                        href={href}
+                                                        onClick={closeMenu}
+                                                        className="group/contact flex items-start gap-3"
+                                                    >
+                                                        {content}
+                                                    </a>
+                                                ) : (
+                                                    <div className="flex items-start gap-3">
+                                                        {content}
+                                                    </div>
+                                                )}
+                                            </li>
+                                        );
+                                    })}
 
                                 </ul>
 
@@ -704,7 +537,7 @@ export default function MenuBar({
 
                         </div>
 
-                        {/* Pinned Actions: Enquire + Call */}
+                        {/* Pinned actions */}
 
                         <motion.div
                             initial={{
@@ -719,26 +552,18 @@ export default function MenuBar({
 
                             transition={{
                                 duration: reduceMotion ? 0 : 0.4,
-
-                                delay: reduceMotion
-                                    ? 0
-                                    : 0.25 + links.length * 0.05,
+                                delay: reduceMotion ? 0 : 0.25 + links.length * 0.05,
                             }}
 
-                            className={cn(
-                                "shrink-0 border-t",
-                                "border-brand-gold/25",
-                                "bg-brand-forest-dark/60",
-                                "p-4 sm:p-5"
-                            )}
+                            className="shrink-0 border-t border-brand-gold/25 bg-brand-forest px-6 py-5"
                         >
 
-                            <div className="grid grid-cols-1 gap-3 xs:grid-cols-2">
+                            <div className="grid grid-cols-2 gap-3 xs:grid-cols-2 ">
 
                                 <ActionButton
                                     href="#contact"
                                     onClick={closeMenu}
-                                    className="w-full justify-between"
+                                    className="w-full gap-3 h-8"
                                 >
                                     Enquire Now
                                 </ActionButton>
@@ -747,19 +572,14 @@ export default function MenuBar({
                                     href={PHONE_LINK}
                                     variant="outline"
                                     onClick={closeMenu}
-                                    className="w-full justify-between"
+                                    className="w-full gap-3  h-8 text-xxs text-white"
                                 >
                                     Call Now
                                 </ActionButton>
 
                             </div>
 
-                            <p
-                                className={cn(
-                                    "mt-4 text-center font-body text-xs",
-                                    "text-brand-white/40"
-                                )}
-                            >
+                            <p className="mt-4 text-center font-body text-xs text-brand-white/40">
                                 © {new Date().getFullYear()} Westmount Land Developers
                             </p>
 
@@ -777,7 +597,7 @@ export default function MenuBar({
     return (
         <div className="xl:hidden">
 
-            {/* Animated Menu Toggle */}
+            {/* Animated menu toggle */}
 
             <motion.button
                 ref={buttonRef}
@@ -806,18 +626,12 @@ export default function MenuBar({
                     "flex size-11 shrink-0",
                     "items-center justify-center",
 
-                    "rounded-md border",
+                    "rounded-sm",
                     "transition-colors duration-300",
 
                     menuOpen
-                        ? cn(
-                            "border-brand-gold",
-                            "bg-brand-forest-light",
-                            "text-brand-gold"
-                        )
+                        ? "border-none bg-brand-orange text-brand-charcoal"
                         : cn(
-                            "border-brand-gold/40",
-                            "bg-brand-forest-dark/40",
                             "text-brand-white",
                             "hover:border-brand-gold",
                             "hover:bg-brand-forest-light"
@@ -854,15 +668,9 @@ export default function MenuBar({
                     >
 
                         {menuOpen ? (
-                            <X
-                                aria-hidden="true"
-                                className="size-5"
-                            />
+                            <X aria-hidden="true" className="size-5" /> 
                         ) : (
-                            <Menu
-                                aria-hidden="true"
-                                className="size-6"
-                            />
+                            <Menu aria-hidden="true" className="size-6" />
                         )}
 
                     </motion.span>

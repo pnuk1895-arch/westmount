@@ -12,7 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
-import ActionButton from "@/components/ui/ActionButton";
+import ActionButton from "@/components/ui/Button/ActionButton";
 
 import Navbar from "../Hooks/NavBar";
 import MenuBar from "../Hooks/Menubar";

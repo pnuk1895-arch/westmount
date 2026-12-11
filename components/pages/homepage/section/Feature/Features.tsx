@@ -27,7 +27,7 @@ interface FeaturesProps {
 function FeatureIcon({ Icon }: { Icon: LucideIcon }) {
     return (
         <span aria-hidden="true" className={cn(
-            "relative isolate flex size-12 shrink-0 overflow-hidden rounded-md p-px sm:size-14",
+            "relative isolate flex size-12 shrink-0 overflow-hidden border border-brand-gold/45 rounded-full p-px sm:size-14",
             "bg-brand-gold/45 transition-colors duration-300",
             "group-hover/feature:bg-brand-gold/80 group-focus-visible/feature:bg-brand-gold/80"
         )}>
@@ -66,7 +66,7 @@ function FeatureCard({ item, index }: { item: Feature; index: number }) {
                 index > 0 && "lg:border-l"
             )}>
             <Link href={item.href} className={cn(
-                "group/feature relative isolate flex h-full items-start gap-3 overflow-hidden px-4 py-5 sm:px-5 lg:px-4 xl:px-6 lg:py-7",
+                "group/feature relative isolate flex h-full items-start gap-3 overflow-hidden px-4 py-3.5 sm:px-5 lg:px-4 xl:px-6 lg:py-7",
                 "focus-visible:outline-brand-gold focus-visible:outline-offset-0"
             )}>
                 <span aria-hidden="true" className={cn(
@@ -76,8 +76,8 @@ function FeatureCard({ item, index }: { item: Feature; index: number }) {
                     "group-hover/feature:opacity-100 group-focus-visible/feature:opacity-100"
                 )} />
                 <FeatureIcon Icon={item.icon} />
-                <div className="relative min-w-0 flex-1 pb-3">
-                    <h2 className="font-body text-sm font-bold leading-snug text-brand-white lg:text-sm xl:text-base">
+                <div className="relative min-w-0 flex-1">
+                    <h2 className="font-body text-sm font-semibold leading-snug text-brand-white lg:text-sm xl:text-base">
                         {item.title}
                     </h2>
                     <p className="mt-1 font-body text-xs leading-relaxed text-brand-white/85 sm:text-sm">

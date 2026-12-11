@@ -7,8 +7,8 @@ import ProjectsSection from "./section/OurOffering/Projects";
 import CtaSection from "./section/CTA/CTA";
 import ChairmanSection from "./section/Chairman/ChairmanMessage";
 import VisionMissionSection from "./section/VisionMissionSection/VisionMissionSection";
-import StatsSection from "./section/StatsSection/StatsSection";
-import ProcessSection from "./section/ProcessSection/ProcessSection";
+import CoreValuesSection from "./section/OurValueSection/OurValueSection";
+import WhyChooseSection from "./section/WhyChooseUs/WhyChooseUs";
 
 
 
@@ -23,8 +23,8 @@ export default function Home() {
           <AboutSection />
           <ProjectsSection/>
           <VisionMissionSection/>
-          <ProcessSection/>
-          <StatsSection/>
+          <CoreValuesSection/>
+          <WhyChooseSection/>
           <ChairmanSection/>
           <CtaSection/>
         </main>
