@@ -1,0 +1,107 @@
+import { Reveal } from "@/components/ui/Motion";
+import ContactInfoItem from "@/components/ui/contact/ContactInfoItem";
+import MapCard from "@/components/ui/contact/MapCard";
+import PanelHeading from "@/components/ui/contact/PanelHeading";
+import { contactDetailsContent, contactItems, enquiryContent, interestOptions, mapContent } from "./data";
+import FormField from "@/components/ui/contact/FormField";
+import { ArrowUpRight } from "lucide-react";
+
+
+
+
+
+function EnquiryForm() {
+    const { title, description, consent, note, submitLabel } = enquiryContent;
+
+    return (
+        <div className="flex flex-col gap-8">
+            <PanelHeading title={title} description={description} />
+
+            <form className="grid gap-5 sm:grid-cols-2">
+                <FormField id="name" label="Full Name" placeholder="Your full name" autoComplete="name" required />
+                <FormField
+                    id="phone"
+                    type="tel"
+                    label="Phone Number"
+                    placeholder="+91 00000 00000"
+                    autoComplete="tel"
+                    required
+                />
+                <FormField
+                    id="email"
+                    type="email"
+                    label="Email Address"
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                />
+                <FormField id="interest" as="select" label="I Am Interested In" options={interestOptions} />
+                <FormField
+                    id="message"
+                    as="textarea"
+                    label="Your Message"
+                    placeholder="Tell us about your requirement"
+                    className="sm:col-span-2"
+                />
+
+                <label htmlFor="consent" className="flex items-start gap-3 sm:col-span-2">
+                    <input id="consent" name="consent" type="checkbox" className="mt-1 size-4 shrink-0 accent-brand-orange" />
+                    <span className="body-description">{consent}</span>
+                </label>
+
+                <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:gap-6">
+                    <button
+                        type="submit"
+                        className="btn-accent min-h-11 shrink-0 whitespace-nowrap font-body text-xs font-bold uppercase tracking-wide sm:text-sm"
+                    >
+                        {submitLabel}
+                        <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+                    </button>
+
+                    <p className="body-description sm:border-l sm:border-brand-forest/20 sm:pl-6">{note}</p>
+                </div>
+            </form>
+        </div>
+    );
+}
+
+function ContactDetails() {
+    return (
+        <div className="flex flex-col gap-8">
+            <PanelHeading title={contactDetailsContent.title} tone="dark" />
+
+            <ul className="flex flex-col gap-6">
+                {contactItems.map((item) => (
+                    <ContactInfoItem key={item.label} {...item} />
+                ))}
+            </ul>
+
+            <div className="border-t border-brand-gold/25 pt-8">
+                <MapCard href={mapContent.href} label={mapContent.label} />
+            </div>
+        </div>
+    );
+}
+
+/** Two halves: enquiry form on ivory, contact details on forest green. */
+export default function ContactSection() {
+    return (
+        <section id="enquiry" className="grid lg:grid-cols-2">
+
+            {/* Form */}
+
+            <div className="bg-brand-ivory px-6 py-12 sm:px-10 md:py-16 lg:px-16 lg:py-24 xl:px-24">
+                <Reveal direction="left" className="mx-auto w-full max-w-xl">
+                    <EnquiryForm />
+                </Reveal>
+            </div>
+
+            {/* Details */}
+
+            <div className="brand-gradient border-t-4 border-brand-orange px-6 py-12 sm:px-10 md:py-16 lg:border-l-4 lg:border-t-0 lg:px-16 lg:py-24 xl:px-24">
+                <Reveal direction="right" delay={0.1} className="mx-auto w-full max-w-xl">
+                    <ContactDetails />
+                </Reveal>
+            </div>
+        </section>
+    );
+}
