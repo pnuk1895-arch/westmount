@@ -20,7 +20,7 @@ export const contactHero = {
   highlight: "From You.",
   description:
     "Whether you are looking for a residential plot, a planned land development or an investment opportunity, our team is ready to guide you at every step.",
-  image: "/images/contact/contact-hero.jpg",
+  image: "/images/",
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Contact" },

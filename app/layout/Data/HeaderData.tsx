@@ -4,8 +4,8 @@ export interface NavItem {
 }
 
 export const defaultLinks: readonly NavItem[] = [
-    { label: "Home", href: "#site-header" },
-    { label: "About", href: "#about" },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/About" },
     { label: "Projects", href: "#projects" },
     { label: "Land Development", href: "#projects" },
     { label: "Investors", href: "#projects" },

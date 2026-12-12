@@ -9,7 +9,6 @@ import { ArrowUpRight } from "lucide-react";
 
 
 
-
 function EnquiryForm() {
     const { title, description, consent, note, submitLabel } = enquiryContent;
 
@@ -66,7 +65,7 @@ function EnquiryForm() {
 
 function ContactDetails() {
     return (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-8 ">
             <PanelHeading title={contactDetailsContent.title} tone="dark" />
 
             <ul className="flex flex-col gap-6">
@@ -85,19 +84,19 @@ function ContactDetails() {
 /** Two halves: enquiry form on ivory, contact details on forest green. */
 export default function ContactSection() {
     return (
-        <section id="enquiry" className="grid lg:grid-cols-2">
+        <section id="enquiry" className=" grid lg:grid-cols-2 overflow-x-clip ">
 
             {/* Form */}
 
-            <div className="bg-brand-ivory px-6 py-12 sm:px-10 md:py-16 lg:px-16 lg:py-24 xl:px-24">
-                <Reveal direction="left" className="mx-auto w-full max-w-xl">
+            <div className="bg-brand-ivory px-6 py-12 sm:px-10 md:py-16 lg:px-16 lg:py-24 xl:px-24 ">
+                <Reveal direction="left" className="mx-auto min-w-0 w-full max-w-xl">
                     <EnquiryForm />
                 </Reveal>
             </div>
 
             {/* Details */}
 
-            <div className="brand-gradient border-t-4 border-brand-orange px-6 py-12 sm:px-10 md:py-16 lg:border-l-4 lg:border-t-0 lg:px-16 lg:py-24 xl:px-24">
+            <div className="brand-gradient min-w-0 border-t-4 border-brand-orange px-6 py-12 sm:px-10 md:py-16 lg:border-l-4 lg:border-t-0 lg:px-16 lg:py-24 xl:px-24">
                 <Reveal direction="right" delay={0.1} className="mx-auto w-full max-w-xl">
                     <ContactDetails />
                 </Reveal>
@@ -105,3 +104,7 @@ export default function ContactSection() {
         </section>
     );
 }
+
+
+
+// 
