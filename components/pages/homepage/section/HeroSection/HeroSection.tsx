@@ -7,7 +7,7 @@ import Image from "next/image";
 import ActionButton from "@/components/ui/Button/ActionButton";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/animation";
-import { heroSlides, type HeroSlide } from "./data/data";
+import { heroSlides, type HeroSlide } from "./Data";
 
 interface HeroSectionProps {
     slides?: readonly HeroSlide[];

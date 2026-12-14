@@ -45,9 +45,6 @@ export const mapContent = {
     label: "Get Directions",
 };
 
-
-
-
 export const enquiryContent = {
     title: "Send Us An Enquiry",
     description: "Share a few details and our team will get back to you.",
