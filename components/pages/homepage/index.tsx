@@ -9,6 +9,7 @@ import ChairmanSection from "./section/Chairman/ChairmanMessage";
 import VisionMissionSection from "./section/VisionMissionSection/VisionMissionSection";
 import CoreValuesSection from "./section/OurValueSection/OurValueSection";
 import WhyChooseSection from "./section/WhyChooseUs/WhyChooseUs";
+import OurCommitment from "./section/OurCommitments/OurCommitments";
 
 
 
@@ -26,6 +27,7 @@ export default function Home() {
           <CoreValuesSection/>
           <WhyChooseSection/>
           <ChairmanSection/>
+          <OurCommitment/>
           <CtaSection/>
         </main>
         <Footer/>

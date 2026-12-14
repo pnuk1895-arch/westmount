@@ -6,11 +6,9 @@ import PrivacyAndPolicySection from "@/components/pages/PrivacyAndPolicy";
 export default function PrivacyAndPolicy() {
     return (
         <>
-            <Header />
             <main>
                 <PrivacyAndPolicySection/>
             </main>
-            <Footer />
         </>
     )
 }

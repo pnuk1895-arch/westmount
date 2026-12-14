@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { defaultLinks, type NavItem } from "../Data/HeaderData";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 interface NavbarProps {
     links?: readonly NavItem[];
@@ -11,6 +13,9 @@ export default function Navbar({
     links = defaultLinks,
     className,
 }: NavbarProps) {
+    const [isActive, setIsActive]= useState(false)
+    const pathname= usePathname();
+
     return (
         <nav
             aria-label="Main navigation"
@@ -18,9 +23,9 @@ export default function Navbar({
         >
             <ul className="flex items-center gap-1 2xl:gap-3">
 
-                {links.map((link, index) => {
+             {links.map((link, index) => {
 
-                    const isActive = index === 0;
+                  const IsActive=pathname === link.href
 
                     return (
                         <li key={`${link.label}-${index}`}>
@@ -35,7 +40,7 @@ export default function Navbar({
                                     "uppercase tracking-wide whitespace-nowrap",
                                     "transition-colors duration-300",
 
-                                    isActive
+                                    IsActive
                                         ? "bg-brand-white/10 text-brand-gold"
                                         : cn(
                                             "text-brand-white/90",

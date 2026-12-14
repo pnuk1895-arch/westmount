@@ -16,7 +16,7 @@ interface PageHeroProps {
     /** Second line, shown in gold italic. */
     highlight?: string;
     description: string;
-    image: string;
+    image?: string ;
     breadcrumbs?: readonly BreadcrumbLink[];
     /** Optional buttons shown under the description. */
     children?: ReactNode;
@@ -39,14 +39,16 @@ export default function PageHero({
 
             {/* Background image and overlays */}
 
-            <Image
-                src={image}
-                alt=""
-                fill
-                priority
-                sizes="100vw"
-                className="-z-20 object-cover object-right"
-            />
+            {image ? (
+                <Image
+                    src={image}
+                    alt=""
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="-z-20 object-cover object-right"
+                />
+            ) : null}
             <div aria-hidden="true" className="hero-overlay absolute inset-0 -z-10" />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-brand-forest-dark/40 lg:bg-transparent" />
             <div
@@ -54,8 +56,8 @@ export default function PageHero({
                 className="absolute inset-0 -z-10 bg-linear-to-t from-brand-forest-dark/60 via-transparent to-transparent"
             />
 
-            <div className="content-area relative pb-16 pt-32 sm:pt-36 md:pb-24 lg:pb-28 lg:pt-44">
-                <Stagger stagger={0.1} className="flex max-w-3xl flex-col items-start gap-5 lg:gap-6">
+            <div className="content-area relative pb-8 pt-28 sm:pt-30 md:pb-12 ">
+                <Stagger stagger={0.1} className="flex max-w-3xl flex-col items-start gap-3 lg:gap-5 ">
 
                     {breadcrumbs?.length ? (
                         <StaggerItem>
@@ -98,18 +100,18 @@ export default function PageHero({
                     </StaggerItem>
 
                     <StaggerItem>
-                        <h1 className="font-heading text-4xl font-bold leading-tight text-brand-white sm:text-5xl lg:text-6xl">
+                        <h1 className="font-heading text-3xl font-bold leading-7.5 text-brand-white sm:text-4xl sm:leading-8.5 lg:text-5xl lg:leading-11">
                             <span className="block">{title}</span>
-                            {highlight ? <span className="block italic text-brand-gold">{highlight}</span> : null}
+                            {highlight ? <span className="block text-brand-gold">{highlight}</span> : null}
                         </h1>
                     </StaggerItem>
 
-                    <StaggerItem>
+                    <StaggerItem >
                         <GrowLine className="h-0.5 w-20 bg-brand-orange" delay={0.3} />
                     </StaggerItem>
 
                     <StaggerItem>
-                        <p className="max-w-xl font-body text-sm leading-relaxed text-brand-ivory/90 md:text-base">
+                        <p className="max-w-xl font-body -mt-2 text-sm leading-relaxed text-brand-ivory/90 md:text-base">
                             {description}
                         </p>
                     </StaggerItem>

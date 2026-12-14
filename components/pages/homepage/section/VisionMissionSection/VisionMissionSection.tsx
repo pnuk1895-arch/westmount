@@ -1,69 +1,218 @@
-import { Eye, Target } from "lucide-react";
+import { Check, Eye, Target, type LucideIcon } from "lucide-react";
+
 import Section from "@/components/ui/Section";
-import Eyebrow from "@/components/ui/Heading/Eyebrow";
-import CheckListItem from "@/components/ui/CheckListItem";
-import IconBadge from "@/components/ui/IconBadge";
-import { GrowLine, Reveal, Stagger } from "@/components/ui/Motion";
+import {
+    GrowLine,
+    Reveal,
+    Stagger,
+    StaggerItem,
+} from "@/components/ui/Motion";
+
 import { visionMission } from "./Data";
+import {MountainBackground, BottomWaves} from "@/public/svg/OurVision";
+
+interface VisionMissionIconProps {
+    icon: LucideIcon;
+    tone: "forest" | "orange";
+}
+
+function VisionMissionIcon({
+    icon: Icon,
+    tone,
+}: VisionMissionIconProps) {
+    return (
+        <div className="
+            group relative flex size-24 shrink-0
+            items-center justify-center rounded-full
+            border border-brand-orange bg-brand-ivory
+            p-1.5 shadow-glass
+            sm:size-28 lg:size-36
+            motion-safe:transition-transform
+            motion-safe:duration-500
+            motion-safe:hover:scale-105
+        ">
+            <div
+                className={`
+                    relative flex size-full items-center
+                    justify-center overflow-hidden rounded-full
+                    ${tone === "forest"
+                        ? "brand-gradient"
+                        : "bg-linear-to-br from-brand-orange-light to-brand-orange-dark"
+                    }
+                `}
+            >
+                {/* Inner decorative gold ring */}
+
+                <span
+                    aria-hidden="true"
+                    className="
+                        absolute inset-2 rounded-full
+                        border border-brand-gold/70
+                    "
+                />
+
+                <Icon
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                    className="
+                        relative size-10 text-brand-white
+                        sm:size-12 lg:size-16
+                        motion-safe:transition-transform
+                        motion-safe:duration-300
+                        motion-safe:group-hover:scale-110
+                    "
+                />
+            </div>
+        </div>
+    );
+}
 
 export default function VisionMissionSection() {
     const { vision, mission } = visionMission;
 
     return (
-        <Section id="vision-mission" background="ivory">
-            <Reveal direction="up">
-                {/* One joined panel: vision on top (mobile) / left (desktop), mission below / right */}
-                <div className="relative isolate overflow-hidden rounded-sm border border-brand-forest/10 bg-brand-white shadow-premium">
+        <div className="relative isolate overflow-hidden bg-brand-ivory">
+            <Section
+                id="vision-mission"
+                background="ivory"
+                spacious={false}
+                containerClassName="relative isolate "
+                
+            >
+                {/* Decorative mountain background */}
 
-                    {/* Thin accent line across the full panel */}
-                    <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-1 bg-linear-to-r from-brand-orange via-brand-gold to-brand-orange" />
+                <MountainBackground />
 
-                    <div className="grid lg:grid-cols-[5fr_6fr]">
+                <div className="relative grid min-w-0 gap-12 md:grid-cols-2 md:gap-10 lg:gap-20">
 
-                        {/* Vision */}
-                        <article className="brand-gradient relative flex flex-col justify-center gap-6 px-6 py-12 sm:px-10 md:px-12 md:py-16 lg:py-20">
+                    {/* Desktop and tablet separator */}
 
-                            {/* Soft gold light in one corner, the only decoration */}
-                            <span
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.08),transparent_60%)]"
+                    <span
+                        aria-hidden="true"
+                        className="
+                            pointer-events-none absolute bottom-0
+                            left-1/2 top-36 hidden w-px
+                            bg-brand-gold/60 md:block
+                        "
+                    />
+
+                    {/* Our Vision */}
+
+                    <Reveal
+                        direction="up"
+                        className="flex min-w-0 flex-col items-center"
+                    >
+                        <article className="flex w-full flex-col items-center gap-6 text-center">
+
+                            <VisionMissionIcon
+                                icon={Eye}
+                                tone="forest"
                             />
 
-                            <div className="flex items-center gap-4">
-                                <IconBadge icon={Eye} tone="dark" shape="square" />
-                                <Eyebrow tone="gold">{vision.eyebrow}</Eyebrow>
-                            </div>
+                            <h2 className="font-heading text-3xl font-normal uppercase text-brand-forest lg:text-4xl">
+                                {vision.eyebrow}
+                            </h2>
 
-                            <GrowLine className="h-0.5 w-16 bg-brand-orange" delay={0.2} />
+                            <GrowLine
+                                className="h-1 w-20 rounded-full bg-brand-orange lg:w-28"
+                                delay={0.2}
+                            />
 
-                            <p className="max-w-md font-heading text-2xl font-medium leading-snug text-brand-white md:text-3xl lg:text-[2rem]">
+                            <p className="
+                                mx-auto max-w-xl font-body
+                                text-base leading-relaxed text-description
+                                sm:text-lg lg:text-xl
+                            ">
                                 {vision.text}
                             </p>
+
                         </article>
+                    </Reveal>
 
-                        {/* Mission */}
-                        <article className="flex flex-col justify-center gap-6 bg-linear-to-br from-brand-white via-brand-white to-brand-sage/30 px-6 py-12 sm:px-10 md:px-12 md:py-16 lg:py-20">
+                    {/* Our Mission */}
+                    <Reveal
+                        direction="up"
+                        delay={0.15}
+                        className="
+                            flex min-w-0 flex-col items-center
+                            border-t border-brand-gold/40 pt-10
+                            md:border-t-0 md:pt-0
+                        "
+                    >
+                        <article className="flex w-full flex-col items-center gap-6">
 
-                            <div className="flex items-center gap-4">
-                                <IconBadge icon={Target} shape="square" />
-                                <Eyebrow>{mission.eyebrow}</Eyebrow>
-                            </div>
+                            <VisionMissionIcon
+                                icon={Target}
+                                tone="orange"
+                            />
 
-                            <GrowLine className="h-0.5 w-16 bg-brand-orange" delay={0.3} />
+                            <h2 className="text-center font-heading text-3xl font-normal uppercase text-brand-forest lg:text-4xl">
+                                {mission.eyebrow}
+                            </h2>
+
+                            <GrowLine
+                                className="h-1 w-20 rounded-full bg-brand-orange lg:w-28"
+                                delay={0.3}
+                            />
+
+                            {/* Mission checklist */}
 
                             <Stagger
                                 as="ul"
                                 delay={0.3}
-                                className="flex flex-col divide-y divide-brand-forest/10 *:py-4 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0"
+                                stagger={0.08}
+                                className="
+                                    w-full max-w-xl divide-y
+                                    divide-brand-gold/30
+                                "
                             >
                                 {mission.points.map((point) => (
-                                    <CheckListItem key={point}>{point}</CheckListItem>
+                                    <li key={point}>
+                                        <StaggerItem className="
+                                            group flex min-w-0 items-start
+                                            gap-3 rounded-sm px-2 py-4
+                                            transition-colors duration-300
+                                            hover:bg-brand-sage/30
+                                            sm:gap-4
+                                        ">
+                                            <span className="
+                                                flex size-9 shrink-0
+                                                items-center justify-center
+                                                rounded-lg bg-brand-sage
+                                                text-brand-forest
+                                                transition-colors duration-300
+                                                group-hover:bg-brand-forest
+                                                group-hover:text-brand-white
+                                            ">
+                                                <Check
+                                                    size={20}
+                                                    strokeWidth={2.5}
+                                                    aria-hidden="true"
+                                                />
+                                            </span>
+
+                                            <p className="
+                                                min-w-0 font-body
+                                                text-sm leading-relaxed
+                                                text-description sm:text-base
+                                                lg:text-lg
+                                            ">
+                                                {point}
+                                            </p>
+                                        </StaggerItem>
+                                    </li>
                                 ))}
                             </Stagger>
+
                         </article>
-                    </div>
+                    </Reveal>
+
                 </div>
-            </Reveal>
-        </Section>
+            </Section>
+
+            {/* Decorative bottom waves */}
+
+            <BottomWaves />
+        </div>
     );
 }

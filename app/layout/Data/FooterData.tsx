@@ -18,7 +18,7 @@ export const footerContent = {
         "A real estate and infrastructure development company committed to quality spaces, lasting relationships, and value-driven property solutions.",
     quickLinks: [
         { label: "Home", href: "/" },
-        { label: "About Us", href: "/about" },
+        { label: "About Us", href: "/About" },
         { label: "Projects", href: "/projects" },
     ] satisfies FooterLink[],
     companyLinks: [
@@ -39,7 +39,7 @@ export const footerContent = {
         { icon: Phone, text: "+91 98765 43210", href: "tel:+919876543210" },
     ] satisfies ContactItem[],
     legalLinks: [
-        { label: "Privacy Policy", href: "/privacy-policy" },
-        { label: "Terms of Use", href: "/terms" },
+        { label: "Privacy Policy", href: "/Privacy-Policy" },
+        { label: "Terms of Use", href: "/Terms-And-Conditions" },
     ] satisfies FooterLink[],
 };

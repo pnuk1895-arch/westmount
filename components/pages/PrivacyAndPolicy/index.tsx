@@ -4,23 +4,19 @@ import PolicyDetailsSection from "./section/PrivacyDetails/PrivacyDetails";
 import PageHero from "@/components/ui/HeroSection/PageHero";
 
 
-export interface BreadcrumbItem {
-  label: string;
-  href?: string;
-}
+
 
 export const PrivacyHero = {
-  eyebrow: "Legal",
-  title: "Privacy policy",
-  
-  description:
-    "How we collect, use and protect your information",
-  image: "/images/",
-  breadcrumbs: [
-    { label: "Home", href: "/" },
-    { label: "privacy policy" },
-  ] satisfies BreadcrumbItem[],
-};
+    eyebrow: "PRIVACY POLICY",
+    title: "Your Privacy.",
+    highlight: "Our Responsibility.",
+    description:
+        "Understand how we collect, use, manage, and protect your personal information when you interact with our website and real estate services.",
+    breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Privacy Policy", href: "/Privacy-Policy" },
+    ],
+  }
 
 
 export default function PrivacyAndPolicySection() {

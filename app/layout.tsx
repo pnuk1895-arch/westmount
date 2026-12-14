@@ -1,6 +1,8 @@
 import { Manrope } from "next/font/google";
 import { Lexend } from "next/font/google";
 import "./globals.css";
+import Header from "./layout/components/Header";
+import Footer from "./layout/components/Footer";
 
 const manrope = Manrope({
     subsets: ["latin"],
@@ -26,7 +28,9 @@ export default function RootLayout({
             className={`${manrope.variable} ${lexend.variable}`}
         >
             <body className="antialiased">
+                <Header/>
                 {children}
+                <Footer/>
             </body>
         </html>
     );

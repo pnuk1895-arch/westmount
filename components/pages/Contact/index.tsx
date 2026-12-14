@@ -2,6 +2,7 @@ import PageHero from "@/components/ui/HeroSection/PageHero";
 import ContactSection from "./section/ContactSection/ContactSection";
 import EnquiryStepsSection from "./section/EnquiryStepsSection/EnquiryStepsSection";
 import { Metadata } from "next";
+import CtaSection from "../homepage/section/CTA/CTA";
 
 
 
@@ -39,6 +40,7 @@ export default function ContactPage() {
       <PageHero {...contactHero} />
       <ContactSection />
       <EnquiryStepsSection />
+      <CtaSection/>
     </main>
   )
 }

@@ -84,12 +84,6 @@ function FeatureCard({ item, index }: { item: Feature; index: number }) {
                         {item.description}
                     </p>
                     {/* One theme-coloured line travels from left to right. */}
-                    <span aria-hidden="true" className={cn(
-                        "pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 rounded-full",
-                        "bg-linear-to-r from-brand-orange via-brand-gold to-transparent",
-                        "transition-transform duration-500 ease-out motion-reduce:transition-none",
-                        "group-hover/feature:scale-x-100 group-focus-visible/feature:scale-x-100"
-                    )} />
                 </div>
                 <ArrowUpRight aria-hidden="true" className={cn(
                     "mt-0.5 size-4 shrink-0 text-brand-gold transition-transform duration-300",
