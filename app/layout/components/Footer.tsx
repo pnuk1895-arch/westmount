@@ -51,7 +51,7 @@ export default function Footer() {
 
                 <div className="flex flex-col items-start gap-6 sm:col-span-2 lg:col-span-4">
                     <Link href="/" aria-label="Westmount Land Developers home">
-                        <Image src={logo} alt="Westmount Land Developers" width={220} height={60} />
+                        <Image src={logo} alt="Westmount Land Developers" loading="eager" width={220} height={60} />
                     </Link>
 
                     <p className="max-w-sm text-sm leading-relaxed text-footer-foreground/80 md:text-base">

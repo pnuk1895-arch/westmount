@@ -1,8 +1,11 @@
-import { Manrope } from "next/font/google";
+import { Manrope, Geist } from "next/font/google";
 import { Lexend } from "next/font/google";
 import "./globals.css";
 import Header from "./layout/components/Header";
 import Footer from "./layout/components/Footer";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const manrope = Manrope({
     subsets: ["latin"],
@@ -25,7 +28,7 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`${manrope.variable} ${lexend.variable}`}
+            className={cn(manrope.variable, lexend.variable, "font-sans", geist.variable)}
         >
             <body className="antialiased">
                 <Header/>

@@ -1,5 +1,6 @@
 import PageHero from "@/components/ui/HeroSection/PageHero";
 import TermsSection from "./sections/TermsSection/TermsSection";
+import CtaSection from "../homepage/section/CTA/CTA";
 
 export const TermsData = {
     eyebrow: "TERMS & CONDITIONS",
@@ -18,6 +19,7 @@ export default function TermsMain() {
         <main>
             <PageHero {...TermsData}/>
             <TermsSection/>
+            <CtaSection/>
         </main>
     )
 }

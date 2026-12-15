@@ -1,4 +1,4 @@
-import AboutSection from "@/components/pages/About";
+import AboutSection from "@/components/pages/About/Index";
 
 
 
