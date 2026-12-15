@@ -1,4 +1,5 @@
 import PageHero from "@/components/ui/HeroSection/PageHero";
+import TermsSection from "./sections/TermsSection/TermsSection";
 
 export const TermsData = {
     eyebrow: "TERMS & CONDITIONS",
@@ -8,7 +9,7 @@ export const TermsData = {
         "Review the terms and conditions governing the use of our website, access to information, and engagement with our real estate services.",
     breadcrumbs: [
         { label: "Home", href: "/" },
-        { label: "Terms & Conditions", href: "/terms-and-conditions" },
+        { label: "Terms & Conditions", href: "/Terms-And-Conditions" },
     ],
 }
 
@@ -16,7 +17,7 @@ export default function TermsMain() {
     return (
         <main>
             <PageHero {...TermsData}/>
-
+            <TermsSection/>
         </main>
     )
 }
