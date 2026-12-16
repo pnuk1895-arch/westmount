@@ -3,7 +3,7 @@ import ActionButton from "@/components/ui/Button/ActionButton";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/Heading/SectionHeading";
 import { GrowLine, Reveal } from "@/components/ui/Motion";
-import { aboutContent } from "./Data";
+import { aboutContent } from "@/components/pages/homepage/section/About/Data";
 
 export default function AboutSection() {
     const { eyebrow, title, description, image, imageAlt, cta } = aboutContent;

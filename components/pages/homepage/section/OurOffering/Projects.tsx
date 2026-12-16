@@ -3,7 +3,7 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/Heading/SectionHeading";
 import ActionButton from "@/components/ui/Button/ActionButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Motion";
-import { projects, projectsContent } from "./Data";
+import { projects, projectsContent } from "@/components/pages/homepage/section/OurOffering/Data";
 
 export default function ProjectsSection() {
     return (
