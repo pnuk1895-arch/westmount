@@ -1,4 +1,4 @@
-import Home from "@/components/pages/homepage/Index";
+import Home from "@/components/pages/homepage";
 
 
 export default function App() {

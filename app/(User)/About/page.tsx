@@ -1,4 +1,4 @@
-import AboutSection from "@/components/pages/About/Index";
+import AboutMain from "@/components/pages/About";
 
 
 
@@ -6,7 +6,8 @@ import AboutSection from "@/components/pages/About/Index";
 export default function About() {
     return (
         <>
-            <AboutSection/>
+            <AboutMain
+            />
         </>
     )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import ProjectMain from "@/components/pages/Project/Index"
+import ProjectMain from "@/components/pages/Project/index"
 
 
 

@@ -1,4 +1,4 @@
-import PrivacyAndPolicySection from "@/components/pages/PrivacyAndPolicy/Index";
+import PrivacyAndPolicySection from "@/components/pages/PrivacyAndPolicy";
 
 
 export default function PrivacyAndPolicy() {
