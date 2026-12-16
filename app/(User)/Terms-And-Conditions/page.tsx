@@ -1,5 +1,4 @@
-import TermsMain from "@/components/pages/TermsAndConditions/index";
-
+import TermsMain from "@/components/pages/TermsAndConditions";
 
 
 export default function Terms() {

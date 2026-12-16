@@ -1,4 +1,4 @@
-import ProjectMain from "@/components/pages/Project/index";
+import ProjectMain from "@/components/pages/Project";
 
 export default function ProjectPage() {
     return (

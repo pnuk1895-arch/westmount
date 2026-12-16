@@ -1,4 +1,4 @@
-import ContactPage from "@/components/pages/Contact/index";
+import ContactPage from "@/components/pages/Contact";
 
 
 
