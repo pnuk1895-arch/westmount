@@ -482,7 +482,6 @@
                items-center
                justify-center
                gap-2
-               rounded-button
                bg-primary
                text-primary-foreground
                px-6
@@ -501,7 +500,6 @@
                items-center
                justify-center
                gap-2
-               rounded-button
                bg-brand-orange
                text-brand-charcoal
                px-6
@@ -520,7 +518,6 @@
                items-center
                justify-center
                gap-2
-               rounded-button
                border
                border-primary
                text-primary
