@@ -1,6 +1,6 @@
 import { main } from "motion/react-client";
-import OverviewSection from "./section/OverviewSection/OverViewSection";
-import PolicyDetailsSection from "./section/PrivacyDetails/PrivacyDetails";
+import OverviewSection from "./sections/OverviewSection/OverViewSection";
+import PolicyDetailsSection from "./sections/PrivacyDetails/PrivacyDetails";
 import PageHero from "@/components/ui/HeroSection/PageHero";
 
 

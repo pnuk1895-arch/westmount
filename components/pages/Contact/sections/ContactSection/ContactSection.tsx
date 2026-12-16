@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/ui/Motion";
-import { contactDetailsContent, contactItems, enquiryContent, interestOptions, mapContent } from "@/components/pages/Contact/section/ContactSection/Data";
+import { contactDetailsContent, contactItems, enquiryContent, interestOptions, mapContent } from "@/components/pages/Contact/sections/ContactSection/Data";
 import { ArrowUpRight } from "lucide-react";
 import PanelHeading from "@/components/ui/Contact/PanelHeading";
 import MapCard from "@/components/ui/Contact/MapCard";

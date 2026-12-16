@@ -1,6 +1,6 @@
 import PageHero from "@/components/ui/HeroSection/PageHero";
 import TermsSection from "./sections/TermsSection/TermsSection";
-import CtaSection from "../homepage/section/CTA/CTA";
+import CtaSection from "../HomePage/sections/CTA/CTA";
 
 export const TermsData = {
     title: "Clarity in Every",

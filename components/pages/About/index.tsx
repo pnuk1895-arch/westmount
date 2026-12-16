@@ -1,11 +1,11 @@
 import PageHero from "@/components/ui/HeroSection/PageHero";
-import AboutSection from "../homepage/section/About/About";
-import CoreValuesSection from "../homepage/section/OurValueSection/OurValueSection";
-import VisionMissionSection from "../homepage/section/VisionMissionSection/VisionMissionSection";
-import CtaSection from "../homepage/section/CTA/CTA";
-import WhyChooseSection from "../homepage/section/WhyChooseUs/WhyChooseUs";
-import ProjectsSection from "../homepage/section/OurOffering/Projects";
-import OurCommitment from "../homepage/section/OurCommitments/OurCommitments";
+import AboutSection from "../HomePage/sections/About/About";
+import VisionMissionSection from "../HomePage/sections/VisionMissionSection/VisionMissionSection";
+import CoreValuesSection from "../HomePage/sections/OurValueSection/OurValueSection";
+import ProjectsSection from "../HomePage/sections/OurOffering/Projects";
+import WhyChooseSection from "../HomePage/sections/WhyChooseUs/WhyChooseUs";
+import OurCommitment from "../HomePage/sections/OurCommitments/OurCommitments";
+import CtaSection from "../HomePage/sections/CTA/CTA";
 
 export const AboutHero = {
     title: "Building Trust.",

@@ -1,8 +1,8 @@
 import PageHero from "@/components/ui/HeroSection/PageHero";
-import OurKeyServices from "./section/OurKeyServices/OurKeyServices";
-import TechnicalExecution from "./section/TechnicalExecutive/TechnicalExecutive";
-import CtaSection from "../homepage/section/CTA/CTA";
-import WorkProcess from "./section/Process/Process";
+import OurKeyServices from "./sections/OurKeyServices/OurKeyServices";
+import TechnicalExecution from "./sections/TechnicalExecutive/TechnicalExecutive";
+import CtaSection from "../HomePage/sections/CTA/CTA";
+import WorkProcess from "./sections/Process/Process";
 
 const ServiceHero = {
     title: "Comprehensive Real Estate",

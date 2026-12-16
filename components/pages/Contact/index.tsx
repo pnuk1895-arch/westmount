@@ -1,8 +1,8 @@
 import PageHero from "@/components/ui/HeroSection/PageHero";
-import ContactSection from "./section/ContactSection/ContactSection";
-import EnquiryStepsSection from "./section/EnquiryStepsSection/EnquiryStepsSection";
+import ContactSection from "./sections/ContactSection/ContactSection";
+import EnquiryStepsSection from "./sections/EnquiryStepsSection/EnquiryStepsSection";
 import { Metadata } from "next";
-import CtaSection from "../homepage/section/CTA/CTA";
+import CtaSection from "../HomePage/sections/CTA/CTA";
 
 
 

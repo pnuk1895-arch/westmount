@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Quote } from "lucide-react";
 import Eyebrow from "@/components/ui/Heading/Eyebrow";
 import Section from "@/components/ui/Section";
-import { chairmanContent } from "@/components/pages/homepage/section/Chairman/Data";
+import { chairmanContent } from "@/components/pages/HomePage/sections/Chairman/Data";
 
 export default function ChairmanSection() {
     const { eyebrow, title, quote, name, role, image, imageAlt } = chairmanContent;

@@ -4,7 +4,7 @@ import PageHero from "@/components/ui/HeroSection/PageHero"
 import FeaturedProjectSection from "./sections/FeaturesProjectSection/FeaturesProjectSection";
 import AllProjectsSection from "./sections/AllProjects/AllProjects";
 import WhyInvestSection from "./sections/WhyInvest/WhyInvest";
-import CtaSection from "../homepage/section/CTA/CTA";
+import CtaSection from "../HomePage/sections/CTA/CTA";
 
 export const ProjectHero = {
 

@@ -2,7 +2,7 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/Heading/SectionHeading";
 import ValueCard from "@/components/ui/ValueCard";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Motion";
-import { stepsContent , steps } from "@/components/pages/Contact/section/EnquiryStepsSection/Data";
+import { stepsContent , steps } from "@/components/pages/Contact/sections/EnquiryStepsSection/Data";
 
 
 export default function EnquiryStepsSection() {
