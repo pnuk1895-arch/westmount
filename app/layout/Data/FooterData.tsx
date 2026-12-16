@@ -19,12 +19,12 @@ export const footerContent = {
     quickLinks: [
         { label: "Home", href: "/" },
         { label: "About Us", href: "/About" },
-        { label: "Projects", href: "/projects" },
+        { label: "Projects", href: "/Projects" },
     ] satisfies FooterLink[],
     companyLinks: [
-        { label: "Vision & Mission", href: "/vision-mission" },
+        { label: "Services", href: "/Services" },
         { label: "Core Values", href: "/core-values" },
-        { label: "Contact", href: "/contact" },
+        { label: "Contact", href: "/Contact" },
     ] satisfies FooterLink[],
     contacts: [
         {

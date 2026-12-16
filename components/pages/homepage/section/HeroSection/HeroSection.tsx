@@ -77,7 +77,7 @@ export default function HeroSection({ slides = heroSlides, className }: HeroSect
                             animate="visible"
                             exit="exit"
                             className="w-full max-w-3xl">
-                            <motion.div variants={textItem} className="inline-flex max-w-full items-center gap-2.5 rounded-sm border border-brand-gold/70 bg-brand-forest-dark/25 px-3 py-2.5 text-brand-gold sm:px-4">
+                            <motion.div variants={textItem} className="inline-flex max-w-full items-center gap-2.5 rounded-full bg-brand-forest-dark/25 px-3 py-2.5 text-brand-gold sm:px-4">
                                 <Compass aria-hidden="true" className="size-4 shrink-0 sm:size-5" strokeWidth={1.5} />
                                 <span className="eyebrow whitespace-nowrap leading-snug">{slide.eyebrow}</span>
                             </motion.div>
@@ -136,7 +136,7 @@ export default function HeroSection({ slides = heroSlides, className }: HeroSect
                                 <motion.button key={label} type="button" aria-label={label}
                                     onClick={() => changeSlide(direction)}
                                     whileTap={reduceMotion ? undefined : { scale: 0.94 }}
-                                    className="flex size-11 items-center justify-center rounded-sm border border-brand-white/40 bg-brand-forest-dark/60 text-brand-white transition-colors duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-brand-charcoal sm:size-12">
+                                    className="flex size-11 items-center justify-center rounded-full border border-brand-white/40 bg-brand-forest-dark/60 text-brand-white transition-colors duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-brand-charcoal sm:size-12">
                                     <Icon aria-hidden="true" className="size-5" strokeWidth={1.6} />
                                 </motion.button>
                             ))}

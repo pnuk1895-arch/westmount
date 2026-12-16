@@ -7,7 +7,6 @@ import WhyInvestSection from "./sections/WhyInvest/WhyInvest";
 import CtaSection from "../homepage/section/CTA/CTA";
 
 export const ProjectHero = {
-    eyebrow: "REAL ESTATE PORTFOLIO",
 
     title: "Our Projects.",
 

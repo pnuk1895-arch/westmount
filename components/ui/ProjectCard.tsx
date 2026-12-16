@@ -60,11 +60,10 @@ export default function ProjectCard({
 
                 {/* Top: icon + index */}
 
-                <div className="flex items-start justify-between p-5 md:p-6">
-                    <IconBadge icon={icon} tone="dark" shape="square" className="backdrop-blur-sm" />
+                <div className="flex items-start justify-end p-5 md:p-6">
                     <span
                         aria-hidden="true"
-                        className="font-body text-sm font-bold tabular-nums tracking-widest text-brand-gold transition-colors duration-300 group-hover/card:text-brand-orange-light"
+                        className="font-body text-sm font-bold tabular-nums tracking-widest text-white transition-colors duration-300 group-hover/card:text-brand-orange-light"
                     >
                         {String(index + 1).padStart(2, "0")}
                     </span>

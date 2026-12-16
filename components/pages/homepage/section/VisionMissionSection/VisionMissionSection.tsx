@@ -172,16 +172,15 @@ export default function VisionMissionSection() {
                                             group flex min-w-0 items-start
                                             gap-3 rounded-sm px-2 py-4
                                             transition-colors duration-300
-                                            hover:bg-brand-sage/30
                                             sm:gap-4
                                         ">
                                             <span className="
                                                 flex size-9 shrink-0
                                                 items-center justify-center
-                                                rounded-lg bg-brand-sage
+                                                rounded-full bg-brand-sage
                                                 text-brand-forest
                                                 transition-colors duration-300
-                                                group-hover:bg-brand-forest
+                                                group-hover:bg-brand-orange
                                                 group-hover:text-brand-white
                                             ">
                                                 <Check

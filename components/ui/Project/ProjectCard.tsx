@@ -160,13 +160,13 @@ function ProjectArrow() {
                 "rounded-full border border-brand-gold",
                 "text-brand-orange-dark",
                 "transition-colors duration-300",
-                "group-hover/project:border-brand-forest",
-                "group-hover/project:bg-brand-forest",
+                "group-hover/project:bg-brand-orange",
+                "group-hover/project:bg-brand-orange-dark",
                 "group-hover/project:text-brand-white"
             )}
         >
             <ArrowRight
-                strokeWidth={1.6}
+                strokeWidth={2.5}
                 className="size-4"
             />
         </span>

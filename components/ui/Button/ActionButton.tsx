@@ -21,7 +21,7 @@ export default function ActionButton({
             className={cn(
                 "group/button min-h-auto shrink-0 whitespace-nowrap",
                 "font-body text-xs font-bold uppercase tracking-wide sm:text-sm",
-                "focus-visible:outline-brand-gold",
+                "focus-visible:outline-brand-gold rounded-sm",
                 variant === "accent"
                     ? "btn-accent hover:bg-brand-orange-light"
                     : cn(

@@ -36,7 +36,7 @@ export default function OverviewSection() {
                                     className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-brand-orange transition-transform duration-500 group-hover/card:scale-x-100 motion-reduce:transition-none"
                                 />
 
-                                <IconBadge icon={icon} shape="square" />
+                                <IconBadge icon={icon} shape="circle" />
 
                                 <div className="min-w-0">
                                     <h3 className="card-heading">{cardTitle}</h3>

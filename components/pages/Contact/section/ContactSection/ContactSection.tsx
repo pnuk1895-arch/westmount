@@ -1,9 +1,9 @@
 import { Reveal } from "@/components/ui/Motion";
-import ContactInfoItem from "@/components/ui/contact/ContactInfoItem";
-import MapCard from "@/components/ui/contact/MapCard";
-import PanelHeading from "@/components/ui/contact/PanelHeading";
+import ContactInfoItem from "@/components/ui/Contact/ContactInfoItem";
+import MapCard from "@/components/ui/Contact/MapCard";
+import PanelHeading from "@/components/ui/Contact/PanelHeading";
 import { contactDetailsContent, contactItems, enquiryContent, interestOptions, mapContent } from "@/components/pages/Contact/section/ContactSection/Data";
-import FormField from "@/components/ui/contact/FormField";
+import FormField from "@/components/ui/Contact/FormField";
 import { ArrowUpRight } from "lucide-react";
 
 

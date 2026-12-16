@@ -8,7 +8,6 @@ import ProjectsSection from "../homepage/section/OurOffering/Projects";
 import OurCommitment from "../homepage/section/OurCommitments/OurCommitments";
 
 export const AboutHero = {
-    eyebrow: "About",
     title: "Building Trust.",
     highlight: "Shaping the Future.",
     description:

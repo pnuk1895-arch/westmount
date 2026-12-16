@@ -52,7 +52,7 @@ export default function WhyChooseSection() {
 
                                         <IconBadge
                                             icon={icon}
-                                            shape="square"
+                                            shape="circle"
                                             className={cn(
                                                 "relative z-10 shrink-0 ring-4 ring-section-alternate transition-colors duration-300",
                                                 isDestination

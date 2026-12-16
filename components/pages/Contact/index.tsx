@@ -14,7 +14,6 @@ export interface BreadcrumbItem {
 /* Hero (props for the reusable PageHero) */
 
 export const contactHero = {
-  eyebrow: "Get In Touch",
   title: "We'd Love To Hear",
   highlight: "From You.",
   description:

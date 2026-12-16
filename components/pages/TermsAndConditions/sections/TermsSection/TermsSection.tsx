@@ -200,7 +200,7 @@ function TermNumber({
             aria-hidden="true"
             className={cn(
                 "inline-flex shrink-0 items-center justify-center",
-                "h-8 w-9 rounded-button",
+                "h-8 w-9 rounded-full",
                 "bg-linear-to-b from-brand-gold to-brand-gold/75 text-brand-forest",
                 "ring-1 ring-brand-white/50 shadow-glass",
                 "font-heading text-sm font-medium",

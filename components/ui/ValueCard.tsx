@@ -23,7 +23,7 @@ export default function ValueCard({ title, description, icon, index = 0 }: Value
                 />
 
                 <div className="flex items-start justify-between">
-                    <IconBadge icon={icon} shape="square" />
+                    <IconBadge icon={icon} shape="circle" />
                     <span
                         aria-hidden="true"
                         className="font-body text-sm font-bold tabular-nums tracking-widest text-brand-gold transition-colors duration-300 group-hover/value:text-brand-orange"

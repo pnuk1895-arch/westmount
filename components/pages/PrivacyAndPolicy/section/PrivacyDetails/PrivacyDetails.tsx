@@ -46,7 +46,7 @@ interface AccordionItemProps {
                 )}
             >
                 <summary className="flex cursor-pointer items-center gap-4 p-4 md:gap-6 md:p-5">
-                    <IconBadge icon={icon} shape="square" className="hidden sm:flex" />
+                    <IconBadge icon={icon} shape="circle" className="hidden sm:flex" />
 
                     <span aria-hidden="true" className="hidden h-10 w-px shrink-0 bg-brand-gold/50 sm:block" />
 

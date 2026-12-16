@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import GlowEyebrow from "@/components/ui/Heading/GlowingEyebrow";
 import { GrowLine, Stagger, StaggerItem } from "@/components/ui/Motion";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +10,6 @@ interface BreadcrumbLink {
 }
 
 interface PageHeroProps {
-    eyebrow: string;
     title: string;
     /** Second line, shown in gold italic. */
     highlight?: string;
@@ -25,11 +23,10 @@ interface PageHeroProps {
 
 /** Reusable inner-page hero. Leaves room at the top for the fixed header. */
 export default function PageHero({
-    eyebrow,
     title,
     highlight,
     description,
-    image,
+    image = "true" ,
     breadcrumbs,
     children,
     className,
@@ -41,7 +38,7 @@ export default function PageHero({
 
             {image ? (
                 <Image
-                    src={image}
+                    src="/images/HomePage/about/about-building.png "
                     alt=""
                     fill
                     priority
@@ -92,12 +89,6 @@ export default function PageHero({
                             </nav>
                         </StaggerItem>
                     ) : null}
-
-                    <StaggerItem>
-                        <GlowEyebrow tone="gold" surface="dark">
-                            {eyebrow}
-                        </GlowEyebrow>
-                    </StaggerItem>
 
                     <StaggerItem>
                         <h1 className="font-heading text-3xl font-bold leading-7.5 text-brand-white sm:text-4xl sm:leading-8.5 lg:text-5xl lg:leading-11">

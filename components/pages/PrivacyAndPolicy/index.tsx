@@ -7,7 +7,6 @@ import PageHero from "@/components/ui/HeroSection/PageHero";
 
 
 export const PrivacyHero = {
-    eyebrow: "PRIVACY POLICY",
     title: "Your Privacy.",
     highlight: "Our Responsibility.",
     description:

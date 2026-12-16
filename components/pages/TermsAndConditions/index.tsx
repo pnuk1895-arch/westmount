@@ -3,7 +3,6 @@ import TermsSection from "./sections/TermsSection/TermsSection";
 import CtaSection from "../homepage/section/CTA/CTA";
 
 export const TermsData = {
-    eyebrow: "TERMS & CONDITIONS",
     title: "Clarity in Every",
     highlight: "Commitment.",
     description:

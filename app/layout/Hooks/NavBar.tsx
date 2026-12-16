@@ -13,7 +13,6 @@ export default function Navbar({
     links = defaultLinks,
     className,
 }: NavbarProps) {
-    const [isActive, setIsActive]= useState(false)
     const pathname= usePathname();
 
     return (
@@ -25,14 +24,14 @@ export default function Navbar({
 
              {links.map((link, index) => {
 
-                  const IsActive=pathname === link.href
+                  const IsActive = pathname === link.href
 
                     return (
                         <li key={`${link.label}-${index}`}>
 
                             <Link
                                 href={link.href}
-                                aria-current={isActive ? "page" : undefined}
+                                aria-current={IsActive ? "page" : undefined}
                                 className={cn(
                                     "group/nav relative inline-flex items-center",
                                     "rounded-md px-2.5 py-3",

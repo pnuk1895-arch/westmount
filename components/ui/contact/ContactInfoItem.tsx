@@ -15,7 +15,7 @@ interface ContactInfoItemProps {
 export default function ContactInfoItem({ icon, label, value, href, className }: ContactInfoItemProps) {
     const content = (
         <>
-            <IconBadge icon={icon} tone="dark" shape="square" />
+            <IconBadge icon={icon} tone="dark" shape="circle" />
 
             <span className="min-w-0 flex-1">
                 <span className="block font-body text-xs font-semibold uppercase tracking-widest text-brand-gold">
