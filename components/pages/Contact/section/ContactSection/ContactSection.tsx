@@ -1,10 +1,10 @@
 import { Reveal } from "@/components/ui/Motion";
-import ContactInfoItem from "@/components/ui/Contact/ContactInfoItem";
-import MapCard from "@/components/ui/Contact/MapCard";
-import PanelHeading from "@/components/ui/Contact/PanelHeading";
 import { contactDetailsContent, contactItems, enquiryContent, interestOptions, mapContent } from "@/components/pages/Contact/section/ContactSection/Data";
-import FormField from "@/components/ui/Contact/FormField";
 import { ArrowUpRight } from "lucide-react";
+import PanelHeading from "@/components/ui/Contact/PanelHeading";
+import MapCard from "@/components/ui/Contact/MapCard";
+import FormField from "@/components/ui/Contact/FormField";
+import ContactInfoItem from "@/components/ui/Contact/ContactInfoItem";
 
 
 
@@ -70,7 +70,7 @@ function ContactDetails() {
 
             <ul className="flex flex-col gap-6">
                 {contactItems.map((item) => (
-                    <ContactInfoItem key={item.label} {...item} />
+                    <ContactInfoItem  key={item.label} {...item} />
                 ))}
             </ul>
 
