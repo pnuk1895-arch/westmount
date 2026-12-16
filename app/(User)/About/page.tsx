@@ -1,4 +1,4 @@
-import AboutMain from "@/components/pages/About";
+import AboutMain from "@/components/pages/About/index";
 
 
 

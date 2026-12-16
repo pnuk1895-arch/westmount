@@ -1,4 +1,4 @@
-import TermsMain from "@/components/pages/TermsAndConditions";
+import TermsMain from "@/components/pages/TermsAndConditions/index";
 
 
 
