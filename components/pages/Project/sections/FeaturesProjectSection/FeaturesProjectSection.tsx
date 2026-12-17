@@ -121,7 +121,7 @@ function ProjectFact({
                     <span
                         className={cn(
                             isStatus &&
-                                "inline-block rounded-md bg-brand-sage px-2 py-1 font-medium text-brand-forest"
+                            "inline-block rounded-md bg-brand-sage px-2 py-1 font-medium text-brand-forest"
                         )}
                     >
                         {value}
@@ -193,15 +193,18 @@ function ProjectFacts({
 
 function ProjectContent({
     project,
+    reverse
 }: {
     project: FeaturedProjectData;
+    reverse: boolean;
 }) {
     return (
         <div
             className={cn(
                 "flex min-w-0 flex-col justify-center",
                 "px-2 py-4 sm:px-5 sm:py-6",
-                "lg:col-span-5 lg:px-5 xl:px-6"
+                "lg:col-span-5 lg:px-5 xl:px-6 ",
+                reverse ? "lg:order-2" : "lg:order-1"
             )}
         >
             {/* Category */}
@@ -303,7 +306,7 @@ function ProjectContent({
 ========================================== */
 
 interface FeaturedProjectSectionProps {
-    project?: FeaturedProjectData;
+    project?: FeaturedProjectData[];
     className?: string;
 }
 
@@ -313,32 +316,45 @@ export default function FeaturedProjectSection({
 }: FeaturedProjectSectionProps) {
     return (
         <section
-            aria-label={`Featured project: ${project.title}`}
+            aria-label="Featured projects"
             className={cn(
-                "bg-brand-ivory  py-5",
-                "lg:py-8",
+                "bg-brand-ivory py-5",
+                "lg:py-8 space-y-8",
                 className
             )}
         >
-            <article
-                className={cn(
-                    "content-area grid ",
-                    "grid-cols-1 gap-2",
-                    "rounded-glass border border-brand-gold/30",
-                    "bg-brand-paper p-2 shadow-glass",
-                    "sm:gap-3 sm:p-3",
-                    "lg:grid-cols-12 lg:gap-4"
-                )}
-            >
-                <ProjectGallery
-                    image={project.image}
-                    badge="Featured Project"
-                    sizes="(min-width: 1440px) 820px, (min-width: 1024px) 58vw, 100vw"
-                    className="lg:col-span-7 lg:self-stretch"
-                />
+            {
+                project.map((Card, index) => {
+                    const reverse = index % 2 !== 0
+                    return (
+                        <article
+                            key={`${Card.title}-${index}`}
+                            className={cn(
+                                "content-area grid ",
+                                "grid-cols-1 gap-2",
+                                "rounded-glass border border-brand-gold/30",
+                                "bg-brand-paper p-2 shadow-glass",
+                                "sm:gap-3 sm:p-3",
+                                "lg:grid-cols-12 lg:gap-4",
 
-                <ProjectContent project={project} />
-            </article>
+                            )}
+                        >
+                            <ProjectGallery
+                                image={Card.image}
+                                badge="Featured Project"
+                                sizes="(min-width: 1440px) 820px, (min-width: 1024px) 58vw, 100vw"
+                                className={cn(
+                                    "lg:col-span-7 lg:self-stretch",
+                                    reverse ? "lg:order-1" : "lg:order-2"
+                                )}
+                            />
+
+                            <ProjectContent project={Card} reverse={reverse} />
+
+                        </article>
+                    )
+                })
+            }
         </section>
     );
 }

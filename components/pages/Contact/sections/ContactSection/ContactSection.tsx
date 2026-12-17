@@ -1,25 +1,59 @@
+"use client"
+
+
 import { Reveal } from "@/components/ui/Motion";
 import { contactDetailsContent, contactItems, enquiryContent, interestOptions, mapContent } from "@/components/pages/Contact/sections/ContactSection/Data";
 import { ArrowUpRight } from "lucide-react";
 import PanelHeading from "@/components/ui/Contact/PanelHeading";
 import MapCard from "@/components/ui/Contact/MapCard";
-import FormField from "@/components/ui/Contact/FormField";
 import ContactInfoItem from "@/components/ui/Contact/ContactInfoItem";
-
-
+import FormField from "@/components/ui/Contact/FormField";
+import { contactSchema } from "@/validations/auth.validation";
+import api from "@/lib/api-axios";
+import axios from "axios";
 
 
 function EnquiryForm() {
     const { title, description, consent, note, submitLabel } = enquiryContent;
 
+    async function HandleSubmit(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
+        const formValues = Object.fromEntries(formData.entries());
+
+        const parsedForm = contactSchema.safeParse(formValues);
+
+        if (!parsedForm.success) {
+            console.log(parsedForm.error?.issues[0]?.message)
+            return;
+        }
+        console.log(parsedForm.data)
+        try {
+            const response = await api.post("/api/Pages/Contact", parsedForm.data)
+
+            console.log(response.data)
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                console.log(error.response?.data);
+                console.log(error.response?.status);
+                console.log(error.message);
+            } else {
+                console.log("Unexpected error:", error);
+            }
+        }
+
+
+    }
+
     return (
         <div className="flex flex-col gap-8">
             <PanelHeading title={title} description={description} />
 
-            <form className="grid gap-5 sm:grid-cols-2">
-                <FormField id="name" label="Full Name" placeholder="Your full name" autoComplete="name" required />
+            <form onSubmit={HandleSubmit} className="grid gap-5 sm:grid-cols-2">
+                <FormField id="fullName" label="Full Name" placeholder="Your full name" autoComplete="name" required />
                 <FormField
-                    id="phone"
+                    id="phoneNumber"
                     type="tel"
                     label="Phone Number"
                     placeholder="+91 00000 00000"
@@ -70,7 +104,7 @@ function ContactDetails() {
 
             <ul className="flex flex-col gap-6">
                 {contactItems.map((item) => (
-                    <ContactInfoItem  key={item.label} {...item} />
+                    <ContactInfoItem key={item.label} {...item} />
                 ))}
             </ul>
 
