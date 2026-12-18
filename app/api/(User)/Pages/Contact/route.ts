@@ -1,50 +1,45 @@
 import { handleApiError } from "@/lib/api-error";
-import { errorResponse, successResponse } from "@/lib/api-response";
+import { successResponse } from "@/lib/api-response";
 import { AppError } from "@/lib/error";
 import { getResend } from "@/lib/resend";
 import { contactSchema } from "@/validations/auth.validation";
-import { NextRequest, NextResponse } from "next/server";
-import { Resend } from 'resend';
-
+import { NextRequest } from "next/server";
 
 export async function POST(request: NextRequest) {
-    try {
+  try {
+    const body = await request.json();
 
-        const body = await request.json();
+    const ParsedData = contactSchema.safeParse(body);
 
-        const ParsedData = contactSchema.safeParse(body)
+    if (!ParsedData.success) {
+      throw new AppError(ParsedData.error.issues[0]?.message, 400);
+    }
 
-        if (!ParsedData.success) {
+    const { email, phoneNumber, message } = ParsedData.data;
 
-            throw new AppError(ParsedData.error.issues[0]?.message,400)
-        }
+    const Form = process.env.EMAIL_FROM;
+    const to = process.env.EMAIL_TO;
 
-        const {
-            email,
-            phoneNumber,
-            message,
-        } = ParsedData.data
+    if (!Form || !to) {
+      throw new AppError(
+        "Email configuration is missing.",
+        400,
+        "EMAIL_CONFIGURATION_IS_MISSING",
+      );
+    }
 
-        const Form = process.env.EMAIL_FROM
-        const to = process.env.EMAIL_TO
+    const resend = getResend();
 
-        if (!Form || !to) {
-            throw new AppError("Email configuration is missing.",400, "EMAIL_CONFIGURATION_IS_MISSING"  );
-        }
+    const { data, error } = await resend.emails.send({
+      from: `Westmount Enquiries <${Form}>`,
 
-        const resend = getResend();
+      to: [to],
 
-        const { data, error } = await resend.emails.send(
-            {
-                from: `Westmount Enquiries <${Form}>`,
+      replyTo: email,
 
-                to: [to],
+      subject: "New Contact Enquiry | Westmount",
 
-                replyTo: email,
-
-                subject: "New Contact Enquiry | Westmount",
-
-                text: `
+      text: `
                     New Customer Enquiry
 
                     Email: ${email}
@@ -55,19 +50,14 @@ export async function POST(request: NextRequest) {
 
                     Submitted through the Westmount website.
                                 `.trim(),
-            }
-        )
+    });
 
-        if(error){
-            throw new AppError("Resend Error:", 400, error.name )
-        }
-
-            return successResponse(data,"Enquiry submitted successfully.", 200)
-
-        return 
-
-    } catch (error) {
-
-      return handleApiError(error)
+    if (error) {
+      throw new AppError("Resend Error:", 400, error.name);
     }
+
+    return successResponse(data, "Enquiry submitted successfully.", 200);
+  } catch (error) {
+    return handleApiError(error);
+  }
 }
